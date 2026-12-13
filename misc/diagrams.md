@@ -1,6 +1,27 @@
 # LangChain Diagrams
 
-All diagrams from the notebook. Paste a block into any Mermaid renderer (GitHub, VS Code, mermaid.live).
+Diagrams for the LangChain, agents and LangGraph slides. Each diagram has a short explanation from the slides and a PNG image in [misc/diagrams/](diagrams/). The Mermaid code stays below each image, so you can edit it.
+
+| # | Diagram | PNG |
+|---|---|---|
+| 1 | Diagram 1 — Where each part sits | [`langchain_01_where_each_part_sits.png`](diagrams/langchain_01_where_each_part_sits.png) |
+| 2 | Diagram 2 — Agent runtime as a graph | [`langchain_02_agent_runtime_as_a_graph.png`](diagrams/langchain_02_agent_runtime_as_a_graph.png) |
+| 3 | Diagram 3 — Core components in one picture | [`langchain_03_core_components_in_one_picture.png`](diagrams/langchain_03_core_components_in_one_picture.png) |
+| 4 | Diagram 4 — Static and dynamic model choice | [`langchain_04_static_and_dynamic_model_choice.png`](diagrams/langchain_04_static_and_dynamic_model_choice.png) |
+| 5 | Diagram 5 — ReAct loop | [`langchain_05_react_loop.png`](diagrams/langchain_05_react_loop.png) |
+| 6 | Diagram 6 — invoke, stream, batch | [`langchain_06_invoke_stream_batch.png`](diagrams/langchain_06_invoke_stream_batch.png) |
+| 7 | Diagram 7 — Hello-world LangGraph | [`langchain_07_hello_world_langgraph.png`](diagrams/langchain_07_hello_world_langgraph.png) |
+| 8 | Diagram 8 — LangSmith workflow | [`langchain_08_langsmith_workflow.png`](diagrams/langchain_08_langsmith_workflow.png) |
+| 9 | Diagram 9 — Tool anatomy | [`langchain_09_tool_anatomy.png`](diagrams/langchain_09_tool_anatomy.png) |
+| 10 | Diagram 10 — What ToolRuntime gives you | [`langchain_10_what_toolruntime_gives_you.png`](diagrams/langchain_10_what_toolruntime_gives_you.png) |
+
+---
+
+## Diagram 1 — Where each part sits
+
+The application uses LangChain parts, LangGraph runs the steps, LangSmith traces them, and the model connects to OpenAI, Anthropic, Google or a local Ollama model.
+
+![Diagram 1 — Where each part sits](diagrams/langchain_01_where_each_part_sits.png)
 
 ```mermaid
 flowchart TB
@@ -27,6 +48,12 @@ flowchart TB
     M --> P4
 ```
 
+## Diagram 2 — Agent runtime as a graph
+
+create_agent builds a LangGraph graph. The model node calls the LLM, the tools node runs a tool, and middleware can change either step.
+
+![Diagram 2 — Agent runtime as a graph](diagrams/langchain_02_agent_runtime_as_a_graph.png)
+
 ```mermaid
 flowchart LR
     S((START)) --> M[Model node<br/>calls the LLM]
@@ -36,6 +63,12 @@ flowchart LR
     MW[Middleware<br/>wrap_model_call / wrap_tool_call] -.-> M
     MW -.-> T
 ```
+
+## Diagram 3 — Core components in one picture
+
+The seven parts of LangChain: agents, models, messages, tools, short-term memory, streaming and structured response.
+
+![Diagram 3 — Core components in one picture](diagrams/langchain_03_core_components_in_one_picture.png)
 
 ```mermaid
 flowchart LR
@@ -56,6 +89,12 @@ flowchart LR
     AG --> SR
 ```
 
+## Diagram 4 — Static and dynamic model choice
+
+A static model is fixed when you build the agent. A dynamic model comes from middleware, which picks a cheaper or a stronger model at runtime.
+
+![Diagram 4 — Static and dynamic model choice](diagrams/langchain_04_static_and_dynamic_model_choice.png)
+
 ```mermaid
 flowchart TB
     subgraph Static
@@ -68,6 +107,12 @@ flowchart TB
         Q -->|no| A2[gpt-4o-mini basic]
     end
 ```
+
+## Diagram 5 — ReAct loop
+
+The agent gives a short reason, calls a tool, reads the result, and repeats until it can answer. The slides use a headphone search as the example.
+
+![Diagram 5 — ReAct loop](diagrams/langchain_05_react_loop.png)
 
 ```mermaid
 sequenceDiagram
@@ -85,6 +130,12 @@ sequenceDiagram
     A-->>U: WH-1000XM5, 10 units in stock
 ```
 
+## Diagram 6 — invoke, stream, batch
+
+invoke returns one message, stream returns many chunks that add up to one message, and batch sends many requests in parallel.
+
+![Diagram 6 — invoke, stream, batch](diagrams/langchain_06_invoke_stream_batch.png)
+
 ```mermaid
 flowchart LR
     subgraph invoke
@@ -99,11 +150,23 @@ flowchart LR
     end
 ```
 
+## Diagram 7 — Hello-world LangGraph
+
+Two nodes and two edges: START goes to the mock model node, and the model node goes to END.
+
+![Diagram 7 — Hello-world LangGraph](diagrams/langchain_07_hello_world_langgraph.png)
+
 ```mermaid
 flowchart LR
     START((START)) --> N[mock_llm node]
     N --> END((END))
 ```
+
+## Diagram 8 — LangSmith workflow
+
+Develop locally, trace, evaluate, test prompts, deploy, then monitor in production.
+
+![Diagram 8 — LangSmith workflow](diagrams/langchain_08_langsmith_workflow.png)
 
 ```mermaid
 flowchart LR
@@ -114,6 +177,12 @@ flowchart LR
     DEP --> MON[Monitor in production]
     MON --> E
 ```
+
+## Diagram 9 — Tool anatomy
+
+The function, its docstring and its schema are wrapped by @tool and given to the model. The model can then call the tool.
+
+![Diagram 9 — Tool anatomy](diagrams/langchain_09_tool_anatomy.png)
 
 ```mermaid
 flowchart TB
@@ -129,6 +198,12 @@ flowchart TB
     Q -->|no| A["Final answer"]
 ```
 
+## Diagram 10 — What ToolRuntime gives you
+
+A tool can read the state, the context, the store, the stream writer, the config and the tool call ID.
+
+![Diagram 10 — What ToolRuntime gives you](diagrams/langchain_10_what_toolruntime_gives_you.png)
+
 ```mermaid
 flowchart LR
     RT["runtime: ToolRuntime"] --> ST["state<br/>messages, counters, custom fields"]
@@ -138,3 +213,4 @@ flowchart LR
     RT --> CF["config<br/>RunnableConfig"]
     RT --> ID["tool_call_id"]
 ```
+

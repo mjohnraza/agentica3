@@ -1,6 +1,30 @@
 # A2A Protocol Diagrams
 
-All diagrams from the notebook. Paste a block into any Mermaid renderer (GitHub, VS Code, mermaid.live).
+Diagrams for the A2A protocol slides. Each diagram has a short explanation from the slides and a PNG image in [misc/diagrams/](diagrams/). The Mermaid code stays below each image, so you can edit it.
+
+| # | Diagram | PNG |
+|---|---|---|
+| 1 | Diagram 1 — Where A2A sits | [`a2a_01_where_a2a_sits.png`](diagrams/a2a_01_where_a2a_sits.png) |
+| 2 | Diagram 2 — A2A, ACP and agent frameworks: who does what | [`a2a_02_a2a_acp_and_agent_frameworks_who_does_what.png`](diagrams/a2a_02_a2a_acp_and_agent_frameworks_who_does_what.png) |
+| 3 | Diagram 3 — A2A components | [`a2a_03_a2a_components.png`](diagrams/a2a_03_a2a_components.png) |
+| 4 | Diagram 4 — Task life cycle | [`a2a_04_task_life_cycle.png`](diagrams/a2a_04_task_life_cycle.png) |
+| 5 | Diagram 5 — One task, many parts | [`a2a_05_one_task_many_parts.png`](diagrams/a2a_05_one_task_many_parts.png) |
+| 6 | Diagram 6 — One server, three transports | [`a2a_06_one_server_three_transports.png`](diagrams/a2a_06_one_server_three_transports.png) |
+| 7 | Diagram 7 — The 5 layers | [`a2a_07_the_5_layers.png`](diagrams/a2a_07_the_5_layers.png) |
+| 8 | Diagram 8 — Inside one agent | [`a2a_08_inside_one_agent.png`](diagrams/a2a_08_inside_one_agent.png) |
+| 9 | Diagram 9 — Reliability pattern | [`a2a_09_reliability_pattern.png`](diagrams/a2a_09_reliability_pattern.png) |
+| 10 | Diagram 10 — Recruitment pipeline | [`a2a_10_recruitment_pipeline.png`](diagrams/a2a_10_recruitment_pipeline.png) |
+| 11 | Diagram 11 — A2A and MCP in one picture | [`a2a_11_a2a_and_mcp_in_one_picture.png`](diagrams/a2a_11_a2a_and_mcp_in_one_picture.png) |
+| 12 | Diagram 12 — Message flow of the demo | [`a2a_12_message_flow_of_the_demo.png`](diagrams/a2a_12_message_flow_of_the_demo.png) |
+| 13 | Diagram 13 — Agent card and registry endpoints | [`a2a_13_agent_card_and_registry_endpoints.png`](diagrams/a2a_13_agent_card_and_registry_endpoints.png) |
+
+---
+
+## Diagram 1 — Where A2A sits
+
+Agents keep their own framework. A2A carries the messages between vendors, and MCP connects each agent to its tools.
+
+![Diagram 1 — Where A2A sits](diagrams/a2a_01_where_a2a_sits.png)
 
 ```mermaid
 flowchart TB
@@ -24,6 +48,12 @@ flowchart TB
     A3 -.->|tools| M
 ```
 
+## Diagram 2 — A2A, ACP and agent frameworks: who does what
+
+crewAI and LangChain work inside one framework. A2A and IBM ACP are open standards that let agents of different vendors talk.
+
+![Diagram 2 — A2A, ACP and agent frameworks: who does what](diagrams/a2a_02_a2a_acp_and_agent_frameworks_who_does_what.png)
+
 ```mermaid
 flowchart LR
     subgraph ONE["Within one framework (crewAI or LangChain)"]
@@ -40,6 +70,12 @@ flowchart LR
     end
     ONE -->|need to talk outside| MANY
 ```
+
+## Diagram 3 — A2A components
+
+The client finds an agent card, sends a message to the server, and the server turns it into a task, messages and artifacts.
+
+![Diagram 3 — A2A components](diagrams/a2a_03_a2a_components.png)
 
 ```mermaid
 flowchart LR
@@ -68,6 +104,12 @@ flowchart LR
     MSG --- P
 ```
 
+## Diagram 4 — Task life cycle
+
+A task has an ID and states: submitted, working, input needed, completed, failed, canceled or rejected.
+
+![Diagram 4 — Task life cycle](diagrams/a2a_04_task_life_cycle.png)
+
 ```mermaid
 stateDiagram-v2
     [*] --> submitted
@@ -84,6 +126,12 @@ stateDiagram-v2
     rejected --> [*]
 ```
 
+## Diagram 5 — One task, many parts
+
+One message can hold a text part, a file part and a data part, so the client can show text, files and interactive elements.
+
+![Diagram 5 — One task, many parts](diagrams/a2a_05_one_task_many_parts.png)
+
 ```mermaid
 flowchart LR
     M["Message<br/>role, messageId, taskId"]
@@ -95,6 +143,12 @@ flowchart LR
     D1 --> R
 ```
 
+## Diagram 6 — One server, three transports
+
+JSON-RPC 2.0, gRPC and HTTP+JSON REST all run over HTTP(S). An agent must implement at least one of them.
+
+![Diagram 6 — One server, three transports](diagrams/a2a_06_one_server_three_transports.png)
+
 ```mermaid
 flowchart LR
     CL[Client agent]
@@ -103,6 +157,12 @@ flowchart LR
     CL -->|HTTP+JSON REST| S
     S --> L[Task and message logic]
 ```
+
+## Diagram 7 — The 5 layers
+
+From the user interface down to the tools, with a security layer that protects all of them.
+
+![Diagram 7 — The 5 layers](diagrams/a2a_07_the_5_layers.png)
 
 ```mermaid
 flowchart TB
@@ -118,6 +178,12 @@ flowchart TB
     L5 -.->|secures| L4
 ```
 
+## Diagram 8 — Inside one agent
+
+The A2A module talks to other agents, the core plans, the context manager keeps state, and the MCP module calls tools.
+
+![Diagram 8 — Inside one agent](diagrams/a2a_08_inside_one_agent.png)
+
 ```mermaid
 flowchart TB
     IN[Request from user or peer agent] --> A2AM[A2A Communication Module]
@@ -130,6 +196,12 @@ flowchart TB
     CORE --> OUT[Response / Artifact]
 ```
 
+## Diagram 9 — Reliability pattern
+
+Retry first, then take a fallback path, then answer in part, and log all of it.
+
+![Diagram 9 — Reliability pattern](diagrams/a2a_09_reliability_pattern.png)
+
 ```mermaid
 flowchart LR
     R[Request] --> T1["try tool or agent"]
@@ -141,6 +213,12 @@ flowchart LR
     FB -->|fail| DEG[graceful degradation<br/>partial answer + message]
     T1 -.->|log + trace| MON[Metrics and traces]
 ```
+
+## Diagram 10 — Recruitment pipeline
+
+Four agents: screening, preparation, scheduling and feedback, with A2A between them and MCP to the tools.
+
+![Diagram 10 — Recruitment pipeline](diagrams/a2a_10_recruitment_pipeline.png)
 
 ```mermaid
 sequenceDiagram
@@ -159,6 +237,12 @@ sequenceDiagram
     F->>F: MCP feedback forms
     F->>H: summary artifact
 ```
+
+## Diagram 11 — A2A and MCP in one picture
+
+Agents talk to each other with A2A, and each agent reaches its own tools with MCP.
+
+![Diagram 11 — A2A and MCP in one picture](diagrams/a2a_11_a2a_and_mcp_in_one_picture.png)
 
 ```mermaid
 flowchart TB
@@ -182,6 +266,12 @@ flowchart TB
     A3 -->|MCP| T4
 ```
 
+## Diagram 12 — Message flow of the demo
+
+The client asks PatientDataAgent for a vitals check. The heart rate is 110, so the agent builds an alert message for AlertAgent.
+
+![Diagram 12 — Message flow of the demo](diagrams/a2a_12_message_flow_of_the_demo.png)
+
 ```mermaid
 sequenceDiagram
     participant C as MonitoringSystem (client)
@@ -196,6 +286,12 @@ sequenceDiagram
     A-->>C: "Alert processed for patient P12345, issue: high_heart_rate"
 ```
 
+## Diagram 13 — Agent card and registry endpoints
+
+Agents register with a name, a description and an endpoint. A client can list them and send a message to one.
+
+![Diagram 13 — Agent card and registry endpoints](diagrams/a2a_13_agent_card_and_registry_endpoints.png)
+
 ```mermaid
 flowchart LR
     R[A2A Client]
@@ -205,3 +301,4 @@ flowchart LR
     R -->|POST /agents/NAME/run| AG[Agent handler]
     AG -->|Message reply| R
 ```
+
